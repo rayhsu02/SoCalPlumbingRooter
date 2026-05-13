@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="24/7 Emergency Plumber Orange County — Burst pipes, sewer backups, and flooding handled in under 60 minutes. Licensed & insured. SoCal Plumbing & Rooter."/>
+<title>24/7 Emergency Plumber Orange County | SoCal Plumbing &amp; Rooter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#00081e", "on-primary": "#ffffff", "primary-container": "#0a1f44", "on-primary-container": "#7687b2",
+        "secondary": "#0059bb", "on-secondary": "#ffffff", "secondary-container": "#0070ea", "on-secondary-container": "#fefcff",
+        "tertiary": "#1d0001", "on-tertiary": "#ffffff", "tertiary-container": "#4a0004", "on-tertiary-container": "#f54844",
+        "error": "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a",
+        "surface": "#f8f9fa", "on-surface": "#191c1d", "surface-variant": "#e1e3e4", "on-surface-variant": "#44464e",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f3f4f5", "surface-container": "#edeeef",
+        "surface-container-high": "#e7e8e9", "surface-container-highest": "#e1e3e4", "surface-bright": "#f8f9fa",
+        "surface-dim": "#d9dadb", "surface-tint": "#4c5e86", "background": "#f8f9fa", "on-background": "#191c1d",
+        "outline": "#75777f", "outline-variant": "#c5c6cf", "inverse-surface": "#2e3132", "inverse-on-surface": "#f0f1f2",
+        "inverse-primary": "#b4c6f4", "primary-fixed": "#d9e2ff", "primary-fixed-dim": "#b4c6f4",
+        "on-primary-fixed": "#041a3f", "on-primary-fixed-variant": "#34466d", "secondary-fixed": "#d8e2ff",
+        "secondary-fixed-dim": "#adc7ff", "on-secondary-fixed": "#001a41", "on-secondary-fixed-variant": "#004493",
+        "tertiary-fixed": "#ffdad6", "tertiary-fixed-dim": "#ffb3ac", "on-tertiary-fixed": "#410003",
+        "on-tertiary-fixed-variant": "#930010"
+      },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      spacing: { "section-gap": "80px", "container-max": "1280px", "margin-mobile": "16px", "gutter": "24px", "margin-desktop": "48px", "base": "8px" },
+      fontFamily: { "label-bold": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Montserrat"], "title-lg": ["Montserrat"], "headline-md": ["Montserrat"], "headline-md-mobile": ["Montserrat"], "display-lg-mobile": ["Montserrat"] },
+      fontSize: {
+        "label-bold": ["14px", {"lineHeight":"1","letterSpacing":"0.05em","fontWeight":"600"}],
+        "body-md": ["16px", {"lineHeight":"1.5","fontWeight":"400"}],
+        "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}],
+        "display-lg": ["48px", {"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}],
+        "title-lg": ["20px", {"lineHeight":"1.4","fontWeight":"600"}],
+        "headline-md": ["32px", {"lineHeight":"1.2","fontWeight":"600"}],
+        "headline-md-mobile": ["24px", {"lineHeight":"1.3","fontWeight":"600"}],
+        "display-lg-mobile": ["32px", {"lineHeight":"1.2","fontWeight":"700"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .emergency-pulse { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+  #mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; }
+  #mobile-menu.open { transform: translateX(0); }
+  #menu-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  #menu-overlay.open { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+
+<!-- Mobile Menu Overlay -->
+<div id="menu-overlay" class="fixed inset-0 bg-black/50 z-[90]" onclick="closeMenu()"></div>
+<nav id="mobile-menu" class="fixed top-0 left-0 h-full w-72 bg-primary z-[100] flex flex-col pt-6 pb-8 px-6 overflow-y-auto">
+  <div class="flex justify-between items-center mb-8">
+    <span class="font-title-lg text-title-lg font-bold text-on-primary">SoCal Plumbing</span>
+    <button onclick="closeMenu()" class="text-on-primary/70 hover:text-on-primary"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="flex flex-col gap-1">
+    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">home</span>Home</a>
+    <a href="index.html#services" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">build</span>Services</a>
+    <a href="emergency.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary font-label-bold text-label-bold"><span class="material-symbols-outlined text-sm">emergency_home</span>Emergency</a>
+    <a href="service-areas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">location_on</span>Service Areas</a>
+    <a href="index.html#reviews" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">star</span>Reviews</a>
+    <a href="quote.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">calendar_month</span>Request Quote</a>
+  </div>
+  <div class="mt-auto pt-8 border-t border-on-primary/10">
+    <a href="tel:7145550123" class="flex items-center justify-center gap-2 bg-error text-on-error px-6 py-3 rounded-lg font-label-bold text-label-bold w-full">
+      <span class="material-symbols-outlined text-sm">call</span>(714) 555-0123
+    </a>
+  </div>
+</nav>
+
+<!-- Urgent Status Bar -->
+<div class="bg-on-tertiary-container text-white py-2 px-margin-mobile flex justify-center items-center gap-3 sticky top-0 z-[60]">
+  <span class="material-symbols-outlined emergency-pulse text-lg" style="font-variation-settings:'FILL' 1;">emergency_home</span>
+  <span class="font-label-bold text-label-bold text-xs sm:text-sm">24/7 LIVE SUPPORT — RESPONSE TIME &lt; 60 MINUTES</span>
+  <a href="tel:7145550123" class="hidden sm:flex items-center gap-1 ml-4 bg-white text-on-tertiary-container px-3 py-1 rounded-full font-label-bold text-[11px] hover:opacity-90">
+    <span class="material-symbols-outlined text-[14px]">call</span>(714) 555-0123
+  </a>
+</div>
+
+<!-- Header -->
+<header class="bg-primary shadow-md sticky top-[40px] z-50 w-full">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+    <div class="flex items-center gap-3">
+      <button onclick="openMenu()" class="md:hidden text-on-primary" aria-label="Open menu"><span class="material-symbols-outlined">menu</span></button>
+      <a href="index.html" class="font-title-lg text-title-lg font-bold text-on-primary">SoCal Plumbing &amp; Rooter</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a href="index.html" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Home</a>
+      <a href="index.html#services" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Services</a>
+      <a href="emergency.html" class="font-label-bold text-label-bold text-secondary-container">Emergency</a>
+      <a href="service-areas.html" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Service Areas</a>
+      <a href="index.html#reviews" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Reviews</a>
+    </nav>
+    <a href="tel:7145550123" class="bg-error text-on-error font-label-bold text-label-bold px-4 py-2 rounded-lg hover:opacity-90 transition-all text-sm flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm">call</span><span class="hidden sm:inline">CALL NOW</span><span class="sm:hidden">EMERGENCY</span>
+    </a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative bg-primary py-20 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 z-0 opacity-40">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent z-10"></div>
+    <img alt="Emergency plumber dispatch Orange County" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPXAju9AsuxjNwnInAuMFZfLBE4yBrsd1Ea2k6fiZ-Hi6HOH4Bi9qYd5uOEBKZcWnkjjaJqMxc_JQFi0WKd_hgXEk7efWkPlS1xjkkuoVCEEuudJXdYgeLN3eERfu6kR9D-ptT_dgVeAaUv6zTzHwGDMSFCqGo9CuFhr4VK7po0dpcraa3TXWQjDaMFQb46JyVrdm59XLtalRDEc3EtcUZ7qxklVQDPkuIumzumb4areCd-0pgKJmYyjst202LohdJzc82rKkbHhuq"/>
+  </div>
+  <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-2xl">
+      <span class="inline-block bg-error text-on-error px-4 py-1 rounded-full font-label-bold text-label-bold mb-5">ORANGE COUNTY'S ELITE EMERGENCY TEAM</span>
+      <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-5">
+        24/7 Emergency Plumber in Orange County
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-primary/90 mb-8 max-w-lg">
+        Plumbing disasters don't wait for business hours. We're on our way to your doorstep in 60 minutes or less, guaranteed.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="tel:7145550123" class="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-label-bold text-label-bold flex items-center justify-center gap-3 shadow-lg hover:bg-secondary-container transition-all active:scale-95">
+          <span class="material-symbols-outlined">call</span>CALL NOW: (714) 555-0123
+        </a>
+        <a href="quote.html" class="bg-transparent border-2 border-on-primary text-on-primary px-8 py-4 rounded-xl font-label-bold text-label-bold flex items-center justify-center gap-3 hover:bg-on-primary hover:text-primary transition-all">
+          REQUEST ONLINE
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-4 mt-8">
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+          <span class="material-symbols-outlined text-secondary-container text-sm">timer</span>
+          <span class="font-label-bold text-label-bold text-on-primary text-xs">60-MIN ARRIVAL GUARANTEE</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+          <span class="material-symbols-outlined text-secondary-container text-sm">verified</span>
+          <span class="font-label-bold text-label-bold text-on-primary text-xs">LICENSED &amp; INSURED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Checklist -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+  <div class="text-center mb-12">
+    <span class="font-label-bold text-label-bold text-secondary tracking-widest uppercase">Act Fast</span>
+    <h2 class="font-headline-md md:text-display-lg text-headline-md md:font-display-lg text-primary mt-2 mb-4">Is This a Plumbing Emergency?</h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">If you're experiencing any of these issues, call us immediately to prevent structural damage and mold growth.</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <div class="bg-white p-8 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all group border border-surface-container">
+      <span class="material-symbols-outlined text-4xl text-primary group-hover:text-secondary mb-5 block transition-colors">water_damage</span>
+      <h3 class="font-title-lg text-title-lg text-primary mb-2">Burst Pipes</h3>
+      <p class="font-body-md text-on-surface-variant">Immediate shut-off and repair to stop active flooding and water damage to your flooring and walls.</p>
+    </div>
+    <div class="bg-white p-8 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all group border border-surface-container">
+      <span class="material-symbols-outlined text-4xl text-primary group-hover:text-secondary mb-5 block transition-colors">mop</span>
+      <h3 class="font-title-lg text-title-lg text-primary mb-2">Clogged Drains</h3>
+      <p class="font-body-md text-on-surface-variant">Main line blockages that cause multiple fixtures to back up simultaneously throughout the home.</p>
+    </div>
+    <div class="bg-white p-8 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all group border border-surface-container">
+      <span class="material-symbols-outlined text-4xl text-primary group-hover:text-secondary mb-5 block transition-colors">bathroom</span>
+      <h3 class="font-title-lg text-title-lg text-primary mb-2">Overflowing Toilets</h3>
+      <p class="font-body-md text-on-surface-variant">Sanitary emergencies that require immediate professional intervention to ensure home hygiene.</p>
+    </div>
+    <div class="bg-white p-8 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all group border border-surface-container">
+      <span class="material-symbols-outlined text-4xl text-primary group-hover:text-secondary mb-5 block transition-colors">faucet</span>
+      <h3 class="font-title-lg text-title-lg text-primary mb-2">Sewer Backups</h3>
+      <p class="font-body-md text-on-surface-variant">Serious environmental hazards requiring specialized equipment and certified rooter technicians.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Our Process -->
+<section class="bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop" id="process">
+  <div class="max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row items-end justify-between mb-14 gap-5">
+      <div class="max-w-xl">
+        <span class="font-label-bold text-label-bold text-secondary tracking-widest uppercase">How It Works</span>
+        <h2 class="font-headline-md md:text-display-lg text-headline-md md:font-display-lg text-primary mt-2 mb-3">Our Rapid Response Process</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Experience the "Elite Precision" of our emergency dispatch system. Speed without sacrificing technical quality.</p>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="hidden md:block absolute top-8 left-16 right-16 h-0.5 bg-outline-variant/30 z-0"></div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 relative z-10">
+        <div class="flex flex-col items-center text-center md:items-center">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-2xl mb-5 shadow-lg relative z-10">1</div>
+          <h4 class="font-title-lg text-title-lg text-primary mb-2">Call Us</h4>
+          <p class="font-body-md text-on-surface-variant">Our live 24/7 dispatchers take your details and confirm technician availability immediately.</p>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-2xl mb-5 shadow-lg relative z-10">2</div>
+          <h4 class="font-title-lg text-title-lg text-primary mb-2">Dispatch</h4>
+          <p class="font-body-md text-on-surface-variant">The nearest Elite Precision technician is routed to your location immediately.</p>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-2xl mb-5 shadow-lg relative z-10">3</div>
+          <h4 class="font-title-lg text-title-lg text-primary mb-2">Inspection</h4>
+          <p class="font-body-md text-on-surface-variant">We perform a comprehensive diagnostic check to identify the root cause of the emergency.</p>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-2xl mb-5 shadow-lg relative z-10">4</div>
+          <h4 class="font-title-lg text-title-lg text-primary mb-2">Expert Repair</h4>
+          <p class="font-body-md text-on-surface-variant">Repair completed on the spot with high-grade components and a clean, professional finish.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust + Reviews -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+    <div class="lg:col-span-1">
+      <span class="font-label-bold text-label-bold text-secondary tracking-widest uppercase">Why Trust Us</span>
+      <h2 class="font-headline-md text-headline-md text-primary mt-2 mb-5">Trusted When Seconds Count</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-7">We maintain the highest standards of white-glove service, even in the most stressful emergency situations.</p>
+      <div class="space-y-3">
+        <div class="bg-surface-container p-4 rounded-xl flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">verified</span>
+          <span class="font-label-bold text-label-bold text-primary">Licensed &amp; Bonded in CA</span>
+        </div>
+        <div class="bg-surface-container p-4 rounded-xl flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">shield</span>
+          <span class="font-label-bold text-label-bold text-primary">Fully Insured Experts</span>
+        </div>
+        <div class="bg-surface-container p-4 rounded-xl flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">timer</span>
+          <span class="font-label-bold text-label-bold text-primary">60-Min Arrival Guarantee</span>
+        </div>
+        <div class="bg-surface-container p-4 rounded-xl flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">payments</span>
+          <span class="font-label-bold text-label-bold text-primary">Upfront Flat-Rate Pricing</span>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] border-l-4 border-secondary">
+        <div class="flex text-on-tertiary-container mb-3">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <p class="font-body-md italic text-primary mb-4">"Woke up at 2 AM to a flooded kitchen. SoCal was here in 45 minutes and had the pipe fixed by 4 AM. Absolutely life-saving service."</p>
+        <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">— Michael R., Newport Beach</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] border-l-4 border-secondary">
+        <div class="flex text-on-tertiary-container mb-3">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <p class="font-body-md italic text-primary mb-4">"Professional, clean, and fast. They handled our sewer backup with such care. You can really see the difference in their technical expertise."</p>
+        <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">— Sarah J., Irvine</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] border-l-4 border-secondary">
+        <div class="flex text-on-tertiary-container mb-3">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <p class="font-body-md italic text-primary mb-4">"Burst pipe on Christmas Eve and they answered immediately. Had someone at my door in 35 minutes. Unbelievable response time."</p>
+        <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">— Tom K., Anaheim</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] border-l-4 border-secondary">
+        <div class="flex text-on-tertiary-container mb-3">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <p class="font-body-md italic text-primary mb-4">"Gas smell, they came in under an hour and had everything sorted. Very calm, professional and transparent about pricing the whole time."</p>
+        <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">— Linda M., Yorba Linda</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="bg-primary-container py-20 px-margin-mobile text-center relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-end pr-10">
+    <span class="material-symbols-outlined text-[250px] rotate-12 text-on-primary-container">emergency_home</span>
+  </div>
+  <div class="relative z-10 max-w-2xl mx-auto">
+    <h2 class="font-headline-md text-headline-md text-on-primary-container mb-4">Need Help Right Now?</h2>
+    <p class="font-body-lg text-body-lg text-on-primary-container/80 mb-8">Don't wait and let a small leak become a massive repair bill. Our expert plumbers are ready and waiting in your area.</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="tel:7145550123" class="bg-secondary text-on-secondary px-10 py-5 rounded-xl font-title-lg flex items-center justify-center gap-3 shadow-2xl hover:bg-secondary-container transition-all active:scale-95">
+        <span class="material-symbols-outlined text-2xl">call</span>CALL: (714) 555-0123
+      </a>
+      <a href="quote.html" class="border-2 border-on-primary-container text-on-primary-container px-10 py-5 rounded-xl font-title-lg flex items-center justify-center gap-2 hover:bg-on-primary-container/10 transition-all">
+        REQUEST ONLINE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-primary text-on-primary pt-16 pb-28 md:pb-16">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-10">
+      <a href="index.html" class="font-body-md text-on-primary/70 hover:text-on-primary transition-all">Home</a>
+      <a href="index.html#services" class="font-body-md text-on-primary/70 hover:text-on-primary transition-all">Services</a>
+      <a href="emergency.html" class="font-body-md text-secondary-fixed-dim font-bold">Emergency Repair</a>
+      <a href="service-areas.html" class="font-body-md text-on-primary/70 hover:text-on-primary transition-all">Service Areas</a>
+      <a href="quote.html" class="font-body-md text-on-primary/70 hover:text-on-primary transition-all">Request Quote</a>
+      <a href="#" class="font-body-md text-on-primary/70 hover:text-on-primary transition-all">Privacy Policy</a>
+    </div>
+    <div class="border-t border-on-primary/10 pt-7 text-center">
+      <p class="text-on-primary/50 text-sm font-body-md">© 2024 SoCal Plumbing &amp; Rooter. Licensed, Bonded &amp; Insured. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav class="fixed bottom-0 left-0 w-full md:hidden flex justify-around items-center h-20 px-margin-mobile bg-primary shadow-[0px_-4px_20px_rgba(10,31,68,0.15)] z-50">
+  <a href="tel:7145550123" class="flex flex-col items-center justify-center bg-error text-on-error rounded-lg px-5 py-2 transition-all active:scale-95">
+    <span class="material-symbols-outlined">call</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Call Now</span>
+  </a>
+  <div class="w-px h-10 bg-on-primary/20"></div>
+  <a href="quote.html" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-lg px-5 py-2 transition-all active:scale-95">
+    <span class="material-symbols-outlined">calendar_month</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Book Online</span>
+  </a>
+  <div class="w-px h-10 bg-on-primary/20"></div>
+  <a href="index.html" class="flex flex-col items-center justify-center text-on-primary/90 px-5 py-2 hover:bg-secondary/30 rounded-lg transition-all">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Home</span>
+  </a>
+</nav>
+
+<script>
+function openMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.getElementById('menu-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('menu-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>

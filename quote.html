@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Request a free plumbing quote from SoCal Plumbing & Rooter. Fast, upfront pricing for Orange County homeowners. Book online in 3 simple steps."/>
+<title>Request a Free Plumbing Quote | SoCal Plumbing &amp; Rooter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#00081e", "on-primary": "#ffffff", "primary-container": "#0a1f44", "on-primary-container": "#7687b2",
+        "secondary": "#0059bb", "on-secondary": "#ffffff", "secondary-container": "#0070ea", "on-secondary-container": "#fefcff",
+        "tertiary": "#1d0001", "on-tertiary": "#ffffff", "tertiary-container": "#4a0004", "on-tertiary-container": "#f54844",
+        "error": "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a",
+        "surface": "#f8f9fa", "on-surface": "#191c1d", "surface-variant": "#e1e3e4", "on-surface-variant": "#44464e",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f3f4f5", "surface-container": "#edeeef",
+        "surface-container-high": "#e7e8e9", "surface-container-highest": "#e1e3e4", "surface-bright": "#f8f9fa",
+        "surface-dim": "#d9dadb", "surface-tint": "#4c5e86", "background": "#f8f9fa", "on-background": "#191c1d",
+        "outline": "#75777f", "outline-variant": "#c5c6cf", "inverse-surface": "#2e3132", "inverse-on-surface": "#f0f1f2",
+        "inverse-primary": "#b4c6f4", "primary-fixed": "#d9e2ff", "primary-fixed-dim": "#b4c6f4",
+        "on-primary-fixed": "#041a3f", "on-primary-fixed-variant": "#34466d", "secondary-fixed": "#d8e2ff",
+        "secondary-fixed-dim": "#adc7ff", "on-secondary-fixed": "#001a41", "on-secondary-fixed-variant": "#004493",
+        "tertiary-fixed": "#ffdad6", "tertiary-fixed-dim": "#ffb3ac", "on-tertiary-fixed": "#410003",
+        "on-tertiary-fixed-variant": "#930010"
+      },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      spacing: { "section-gap": "80px", "container-max": "1280px", "margin-mobile": "16px", "gutter": "24px", "margin-desktop": "48px", "base": "8px" },
+      fontFamily: { "label-bold": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Montserrat"], "title-lg": ["Montserrat"], "headline-md": ["Montserrat"], "headline-md-mobile": ["Montserrat"], "display-lg-mobile": ["Montserrat"] },
+      fontSize: {
+        "label-bold": ["14px", {"lineHeight":"1","letterSpacing":"0.05em","fontWeight":"600"}],
+        "body-md": ["16px", {"lineHeight":"1.5","fontWeight":"400"}],
+        "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}],
+        "display-lg": ["48px", {"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}],
+        "title-lg": ["20px", {"lineHeight":"1.4","fontWeight":"600"}],
+        "headline-md": ["32px", {"lineHeight":"1.2","fontWeight":"600"}],
+        "headline-md-mobile": ["24px", {"lineHeight":"1.3","fontWeight":"600"}],
+        "display-lg-mobile": ["32px", {"lineHeight":"1.2","fontWeight":"700"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  #mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; }
+  #mobile-menu.open { transform: translateX(0); }
+  #menu-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  #menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+  .service-card { transition: all 0.2s ease; cursor: pointer; }
+  .service-card.selected { border-color: #0070ea; background: rgba(0,112,234,0.05); box-shadow: 0 4px 16px rgba(0,89,187,0.15); }
+  .service-card.selected .svc-icon { color: #0070ea; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+
+<!-- Mobile Menu Overlay -->
+<div id="menu-overlay" class="fixed inset-0 bg-black/50 z-[90]" onclick="closeMenu()"></div>
+<nav id="mobile-menu" class="fixed top-0 left-0 h-full w-72 bg-primary z-[100] flex flex-col pt-6 pb-8 px-6 overflow-y-auto">
+  <div class="flex justify-between items-center mb-8">
+    <span class="font-title-lg text-title-lg font-bold text-on-primary">SoCal Plumbing</span>
+    <button onclick="closeMenu()" class="text-on-primary/70 hover:text-on-primary"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="flex flex-col gap-1">
+    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">home</span>Home</a>
+    <a href="index.html#services" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">build</span>Services</a>
+    <a href="emergency.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">emergency_home</span>Emergency</a>
+    <a href="service-areas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">location_on</span>Service Areas</a>
+    <a href="index.html#reviews" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:bg-primary-container font-label-bold text-label-bold transition-colors"><span class="material-symbols-outlined text-sm">star</span>Reviews</a>
+    <a href="quote.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary font-label-bold text-label-bold"><span class="material-symbols-outlined text-sm">calendar_month</span>Request Quote</a>
+  </div>
+  <div class="mt-auto pt-8 border-t border-on-primary/10">
+    <a href="tel:7145550123" class="flex items-center justify-center gap-2 bg-error text-on-error px-6 py-3 rounded-lg font-label-bold text-label-bold w-full">
+      <span class="material-symbols-outlined text-sm">call</span>(714) 555-0123
+    </a>
+  </div>
+</nav>
+
+<!-- Urgent Status Bar -->
+<div class="bg-primary text-on-primary py-2 px-margin-mobile flex justify-center items-center gap-3">
+  <span class="flex h-2 w-2 rounded-full bg-error animate-pulse flex-shrink-0"></span>
+  <span class="font-label-bold text-label-bold text-xs sm:text-sm">24/7 EMERGENCY RESPONSE AVAILABLE · ORANGE COUNTY</span>
+</div>
+
+<!-- Header -->
+<header class="bg-primary shadow-md sticky top-0 z-50 w-full">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+    <div class="flex items-center gap-3">
+      <button onclick="openMenu()" class="md:hidden text-on-primary" aria-label="Open menu"><span class="material-symbols-outlined">menu</span></button>
+      <a href="index.html" class="font-title-lg text-title-lg font-bold text-on-primary">SoCal Plumbing &amp; Rooter</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a href="index.html" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Home</a>
+      <a href="index.html#services" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Services</a>
+      <a href="emergency.html" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Emergency</a>
+      <a href="service-areas.html" class="font-label-bold text-label-bold text-on-primary/80 hover:text-secondary-container transition-colors">Service Areas</a>
+    </nav>
+    <a href="emergency.html" class="bg-error text-on-error font-label-bold text-label-bold px-4 py-2 rounded-lg hover:opacity-90 transition-all text-sm">EMERGENCY</a>
+  </div>
+</header>
+
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+
+  <!-- Trust Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:col-span-4 flex-col gap-7">
+    <div class="bg-surface-container p-8 rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)]">
+      <h2 class="font-headline-md-mobile text-headline-md-mobile text-primary mb-5">Why Homeowners Choose Us</h2>
+      <div class="flex flex-col gap-5">
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-secondary text-2xl flex-shrink-0" style="font-variation-settings:'FILL' 1;">verified_user</span>
+          <div>
+            <p class="font-title-lg text-title-lg text-primary">No Hidden Fees</p>
+            <p class="text-on-surface-variant font-body-md text-sm">Upfront, flat-rate pricing before any work begins.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-secondary text-2xl flex-shrink-0" style="font-variation-settings:'FILL' 1;">groups</span>
+          <div>
+            <p class="font-title-lg text-title-lg text-primary">Trusted by 5,000+</p>
+            <p class="text-on-surface-variant font-body-md text-sm">Orange County homeowners with a 4.9-star average.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-secondary text-2xl flex-shrink-0" style="font-variation-settings:'FILL' 1;">schedule</span>
+          <div>
+            <p class="font-title-lg text-title-lg text-primary">Prompt Service</p>
+            <p class="text-on-surface-variant font-body-md text-sm">Our technicians arrive within the promised window.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-secondary text-2xl flex-shrink-0" style="font-variation-settings:'FILL' 1;">workspace_premium</span>
+          <div>
+            <p class="font-title-lg text-title-lg text-primary">1-Year Warranty</p>
+            <p class="text-on-surface-variant font-body-md text-sm">All labor backed by our satisfaction guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative rounded-xl overflow-hidden h-52 shadow-lg group">
+      <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Professional SoCal plumber" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn1sVbxJi_GRCEbkqSmNBo4Uhrum8GIba16ql1HuV5GLJNJeypDhrb_wQH9y9vZwxw-4n_tzgcx_0jYbqPrSjPBM9fCq8ZI2hkc3XcAhZMFqEAnKr8UFy5HD-XPDCibkRzHEuSJjMAZVXwtfwkbu8dEquz3KcIyFZoMvVzmcY-I5bU2E65vr1WLJqNisg-hIjDeRgmXMmH-DRyQVJUzTZG2L043JZcXCgmKwJOwMgG894QksY41zs0TQ1M-ex0vPCgHcdDxlOkmAHg"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-5">
+        <p class="text-on-primary font-title-lg text-sm">Licensed &amp; Insured</p>
+        <p class="text-on-primary/80 text-xs">CA License #1029384</p>
+      </div>
+    </div>
+    <!-- Emergency help box -->
+    <div class="p-6 border-2 border-dashed border-outline-variant rounded-xl flex flex-col gap-4 bg-surface-container-low">
+      <div class="flex items-center gap-3">
+        <div class="bg-secondary-container text-on-secondary-container p-3 rounded-full flex-shrink-0">
+          <span class="material-symbols-outlined">support_agent</span>
+        </div>
+        <div>
+          <h4 class="font-title-lg text-title-lg text-primary text-sm">Need help right now?</h4>
+          <p class="text-on-surface-variant text-xs font-body-md">Dispatchers on standby 24/7.</p>
+        </div>
+      </div>
+      <a href="tel:7145550123" class="flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-lg font-label-bold text-label-bold hover:bg-secondary-container transition-all text-sm">
+        <span class="material-symbols-outlined text-sm">call</span>(714) 555-0123
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Form Area -->
+  <div class="lg:col-span-8 flex flex-col">
+
+    <!-- Mobile trust indicator -->
+    <div class="lg:hidden mb-6 text-center bg-secondary-container/10 p-4 rounded-lg border border-secondary-container/20">
+      <p class="text-secondary font-label-bold text-label-bold text-sm">★ Trusted by 5,000+ OC Homeowners · No Hidden Fees · 1-Year Warranty</p>
+    </div>
+
+    <!-- Step Progress -->
+    <div class="mb-8">
+      <div class="flex justify-between items-center mb-3">
+        <span class="font-label-bold text-label-bold text-secondary text-sm" id="step-label">STEP 1 OF 3</span>
+        <span class="font-label-bold text-label-bold text-outline text-sm" id="step-name">SERVICE DETAILS</span>
+      </div>
+      <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-secondary-container rounded-full transition-all duration-500" style="width: 33%;"></div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(10,31,68,0.08)] p-6 md:p-10 flex-1">
+
+      <!-- ===== STEP 1: Service Selection ===== -->
+      <div id="step-1" class="step-panel active">
+        <div class="text-center mb-8">
+          <h1 class="font-display-lg-mobile md:font-headline-md text-display-lg-mobile md:text-headline-md text-primary mb-2">Request a Free Quote</h1>
+          <p class="text-on-surface-variant font-body-md">Select the service you need. Our experts are available 24/7.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+          <button onclick="selectService(this, 'General Plumbing')" class="service-card group flex flex-col items-center p-5 md:p-7 border-2 border-surface-container-high rounded-xl hover:border-secondary text-center gap-3">
+            <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-secondary text-3xl svc-icon">build</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">General Plumbing</span>
+            <p class="text-on-surface-variant font-body-md text-xs hidden md:block">Leaks, faucets, toilets</p>
+          </button>
+          <button onclick="selectService(this, 'Leak Detection')" class="service-card selected group flex flex-col items-center p-5 md:p-7 border-2 rounded-xl text-center gap-3">
+            <div class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-secondary-container text-3xl svc-icon">water_damage</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">Leak Detection</span>
+            <div class="mt-1 px-2 py-0.5 bg-secondary text-on-primary rounded-full text-[10px] font-bold uppercase tracking-wider">Most Requested</div>
+          </button>
+          <button onclick="selectService(this, 'Water Heaters')" class="service-card group flex flex-col items-center p-5 md:p-7 border-2 border-surface-container-high rounded-xl hover:border-secondary text-center gap-3">
+            <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-secondary text-3xl svc-icon">water_heater</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">Water Heaters</span>
+            <p class="text-on-surface-variant font-body-md text-xs hidden md:block">Repair or installation</p>
+          </button>
+          <button onclick="selectService(this, 'Drain Cleaning')" class="service-card group flex flex-col items-center p-5 md:p-7 border-2 border-surface-container-high rounded-xl hover:border-secondary text-center gap-3">
+            <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-secondary text-3xl svc-icon">cleaning_services</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">Drain Cleaning</span>
+            <p class="text-on-surface-variant font-body-md text-xs hidden md:block">Rooter &amp; hydro-jetting</p>
+          </button>
+          <button onclick="selectService(this, 'Emergency')" class="service-card group flex flex-col items-center p-5 md:p-7 border-2 border-surface-container-high rounded-xl hover:border-secondary text-center gap-3">
+            <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-secondary text-3xl svc-icon">emergency_home</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">Emergency</span>
+            <p class="text-on-surface-variant font-body-md text-xs hidden md:block">24/7 Priority dispatch</p>
+          </button>
+          <button onclick="selectService(this, 'Other Services')" class="service-card group flex flex-col items-center p-5 md:p-7 border-2 border-surface-container-high rounded-xl hover:border-secondary text-center gap-3">
+            <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-secondary text-3xl svc-icon">more_horiz</span>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary text-sm">Other Services</span>
+            <p class="text-on-surface-variant font-body-md text-xs hidden md:block">Custom solutions</p>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">ZIP CODE</label>
+            <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="e.g. 92612" type="text"/>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">SERVICE URGENCY</label>
+            <select class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all">
+              <option>Immediate (Within 2 hours)</option>
+              <option>Same Day</option>
+              <option>Next 2-3 Days</option>
+              <option>I'm Planning Ahead</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-on-surface-variant text-xs text-center md:text-left font-body-md">By continuing, you agree to our Terms of Service and Privacy Policy.</p>
+          <button onclick="goToStep(2)" class="w-full md:w-auto bg-secondary text-on-secondary font-label-bold text-label-bold py-4 px-10 rounded-lg hover:bg-secondary/90 shadow-lg transition-all active:scale-95">
+            CONTINUE TO DETAILS →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 2: Contact Details ===== -->
+      <div id="step-2" class="step-panel">
+        <div class="mb-8">
+          <h2 class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">Your Contact Details</h2>
+          <p class="text-on-surface-variant font-body-md">We'll use this to confirm your appointment and send a technician ETA.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">FIRST NAME</label>
+            <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="John" type="text"/>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">LAST NAME</label>
+            <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Doe" type="text"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">PHONE NUMBER</label>
+            <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="(714) 000-0000" type="tel"/>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="font-label-bold text-label-bold text-primary text-sm">EMAIL ADDRESS</label>
+            <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="john@email.com" type="email"/>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 mb-5">
+          <label class="font-label-bold text-label-bold text-primary text-sm">SERVICE ADDRESS</label>
+          <input class="h-12 border border-outline-variant rounded-lg px-4 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="123 Main St, Fullerton, CA 92832" type="text"/>
+        </div>
+        <div class="flex flex-col gap-2 mb-8">
+          <label class="font-label-bold text-label-bold text-primary text-sm">DESCRIBE THE ISSUE (OPTIONAL)</label>
+          <textarea class="border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all resize-none" placeholder="Briefly describe the plumbing issue you're experiencing..." rows="3"></textarea>
+        </div>
+        <div class="pt-6 border-t border-outline-variant/20 flex justify-between items-center gap-4">
+          <button onclick="goToStep(1)" class="flex items-center gap-2 text-on-surface-variant font-label-bold text-label-bold hover:text-primary transition-colors text-sm">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>BACK
+          </button>
+          <button onclick="goToStep(3)" class="bg-secondary text-on-secondary font-label-bold text-label-bold py-4 px-10 rounded-lg hover:bg-secondary/90 shadow-lg transition-all active:scale-95">
+            CHOOSE SCHEDULE →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 3: Schedule ===== -->
+      <div id="step-3" class="step-panel">
+        <div class="mb-8">
+          <h2 class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">Choose Your Appointment</h2>
+          <p class="text-on-surface-variant font-body-md">Select a preferred date and time window. We'll confirm within 15 minutes.</p>
+        </div>
+        <!-- Time Slots -->
+        <div class="mb-7">
+          <label class="font-label-bold text-label-bold text-primary text-sm mb-3 block">PREFERRED DATE</label>
+          <div class="grid grid-cols-3 md:grid-cols-5 gap-3">
+            <button onclick="selectDate(this)" class="date-slot border-2 border-secondary bg-secondary/5 rounded-lg p-3 text-center transition-all">
+              <p class="font-label-bold text-label-bold text-primary text-xs">TODAY</p>
+              <p class="font-title-lg text-title-lg text-secondary">12</p>
+              <p class="text-on-surface-variant text-xs">May</p>
+            </button>
+            <button onclick="selectDate(this)" class="date-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">TUE</p>
+              <p class="font-title-lg text-title-lg text-primary">13</p>
+              <p class="text-on-surface-variant text-xs">May</p>
+            </button>
+            <button onclick="selectDate(this)" class="date-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">WED</p>
+              <p class="font-title-lg text-title-lg text-primary">14</p>
+              <p class="text-on-surface-variant text-xs">May</p>
+            </button>
+            <button onclick="selectDate(this)" class="date-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">THU</p>
+              <p class="font-title-lg text-title-lg text-primary">15</p>
+              <p class="text-on-surface-variant text-xs">May</p>
+            </button>
+            <button onclick="selectDate(this)" class="date-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-on-surface-variant text-xs">FRI</p>
+              <p class="font-title-lg text-title-lg text-primary">16</p>
+              <p class="text-on-surface-variant text-xs">May</p>
+            </button>
+          </div>
+        </div>
+        <div class="mb-8">
+          <label class="font-label-bold text-label-bold text-primary text-sm mb-3 block">PREFERRED TIME WINDOW</label>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button onclick="selectTime(this)" class="time-slot border-2 border-secondary bg-secondary/5 rounded-lg p-3 text-center transition-all">
+              <p class="font-label-bold text-label-bold text-primary text-xs">8 AM – 10 AM</p>
+              <p class="text-secondary text-xs mt-1 font-body-md">Available</p>
+            </button>
+            <button onclick="selectTime(this)" class="time-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-primary text-xs">10 AM – 12 PM</p>
+              <p class="text-on-surface-variant text-xs mt-1 font-body-md">Available</p>
+            </button>
+            <button onclick="selectTime(this)" class="time-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-primary text-xs">12 PM – 2 PM</p>
+              <p class="text-on-surface-variant text-xs mt-1 font-body-md">Available</p>
+            </button>
+            <button onclick="selectTime(this)" class="time-slot border-2 border-surface-container-high rounded-lg p-3 text-center hover:border-secondary transition-all">
+              <p class="font-label-bold text-label-bold text-primary text-xs">2 PM – 5 PM</p>
+              <p class="text-on-surface-variant text-xs mt-1 font-body-md">Available</p>
+            </button>
+          </div>
+        </div>
+        <div class="bg-secondary/5 border border-secondary/20 rounded-xl p-5 mb-7 flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary flex-shrink-0 mt-0.5">info</span>
+          <p class="text-on-surface-variant font-body-md text-sm">For emergency service, please <a href="tel:7145550123" class="text-secondary underline">call us directly</a> at (714) 555-0123 for fastest response. We'll be there in under 60 minutes.</p>
+        </div>
+        <div class="pt-6 border-t border-outline-variant/20 flex justify-between items-center gap-4">
+          <button onclick="goToStep(2)" class="flex items-center gap-2 text-on-surface-variant font-label-bold text-label-bold hover:text-primary transition-colors text-sm">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>BACK
+          </button>
+          <button onclick="submitForm()" class="bg-secondary-container text-on-secondary-container font-label-bold text-label-bold py-4 px-10 rounded-lg shadow-lg hover:bg-secondary transition-all active:scale-95">
+            CONFIRM BOOKING ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== CONFIRMATION ===== -->
+      <div id="step-confirm" class="step-panel text-center py-8">
+        <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings:'FILL' 1;">check_circle</span>
+        </div>
+        <h2 class="font-display-lg-mobile text-display-lg-mobile text-primary mb-3">Request Received!</h2>
+        <p class="font-body-lg text-on-surface-variant mb-6 max-w-md mx-auto">We've received your request and will contact you within 15 minutes to confirm your appointment.</p>
+        <div class="bg-surface-container p-5 rounded-xl inline-block mb-8 text-left">
+          <p class="font-label-bold text-label-bold text-on-surface-variant text-xs mb-1">DISPATCHER WILL CALL</p>
+          <p class="font-headline-md-mobile text-headline-md-mobile text-primary">(714) 555-0123</p>
+          <p class="text-on-surface-variant text-xs mt-1 font-body-md">Within 15 minutes · 24/7</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="tel:7145550123" class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 hover:bg-secondary transition-all">
+            <span class="material-symbols-outlined">call</span>Call Now Instead
+          </a>
+          <a href="index.html" class="border-2 border-primary text-primary px-8 py-4 rounded-lg font-label-bold text-label-bold flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+            Return Home
+          </a>
+        </div>
+      </div>
+
+    </div><!-- end form card -->
+
+    <!-- Trust Badges (Mobile) -->
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 opacity-70">
+      <div class="flex items-center gap-2 justify-center p-3 bg-white rounded-lg shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">verified</span>
+        <span class="font-label-bold text-label-bold text-xs text-primary">Licensed &amp; Insured</span>
+      </div>
+      <div class="flex items-center gap-2 justify-center p-3 bg-white rounded-lg shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">thumb_up</span>
+        <span class="font-label-bold text-label-bold text-xs text-primary">15+ Yrs Experience</span>
+      </div>
+      <div class="flex items-center gap-2 justify-center p-3 bg-white rounded-lg shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">timer</span>
+        <span class="font-label-bold text-label-bold text-xs text-primary">Rapid Response</span>
+      </div>
+      <div class="flex items-center gap-2 justify-center p-3 bg-white rounded-lg shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="font-label-bold text-label-bold text-xs text-primary">Top Rated OC</span>
+      </div>
+    </div>
+
+  </div><!-- end main form area -->
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary text-on-primary pt-12 pb-28 md:pb-14">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center text-center">
+    <h2 class="font-title-lg text-title-lg font-bold text-on-primary mb-6">SoCal Plumbing &amp; Rooter</h2>
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-8">
+      <a href="index.html" class="text-on-primary/70 hover:text-on-primary font-body-md text-sm transition-all">Home</a>
+      <a href="emergency.html" class="text-on-primary/70 hover:text-on-primary font-body-md text-sm transition-all">Emergency Repair</a>
+      <a href="service-areas.html" class="text-on-primary/70 hover:text-on-primary font-body-md text-sm transition-all">Service Areas</a>
+      <a href="quote.html" class="text-secondary-fixed-dim font-bold font-body-md text-sm">Request Quote</a>
+      <a href="#" class="text-on-primary/70 hover:text-on-primary font-body-md text-sm transition-all">Privacy Policy</a>
+    </div>
+    <p class="text-on-primary/50 text-sm font-body-md">© 2024 SoCal Plumbing &amp; Rooter. Licensed, Bonded &amp; Insured.</p>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav class="fixed bottom-0 left-0 w-full md:hidden flex justify-around items-center h-20 px-margin-mobile bg-primary shadow-[0px_-4px_20px_rgba(10,31,68,0.15)] z-50">
+  <a href="tel:7145550123" class="flex flex-col items-center justify-center text-on-primary/90 px-5 py-2 hover:bg-secondary/30 rounded-lg transition-all">
+    <span class="material-symbols-outlined">call</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Call Now</span>
+  </a>
+  <div class="w-px h-10 bg-on-primary/20"></div>
+  <a href="quote.html" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-lg px-5 py-2 transition-all active:scale-95">
+    <span class="material-symbols-outlined">calendar_month</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Book Online</span>
+  </a>
+  <div class="w-px h-10 bg-on-primary/20"></div>
+  <a href="index.html" class="flex flex-col items-center justify-center text-on-primary/90 px-5 py-2 hover:bg-secondary/30 rounded-lg transition-all">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-bold text-label-bold text-[11px]">Home</span>
+  </a>
+</nav>
+
+<script>
+let currentStep = 1;
+const stepConfig = {
+  1: { label: 'STEP 1 OF 3', name: 'SERVICE DETAILS', progress: '33%' },
+  2: { label: 'STEP 2 OF 3', name: 'CONTACT INFO', progress: '66%' },
+  3: { label: 'STEP 3 OF 3', name: 'SCHEDULE', progress: '100%' }
+};
+
+function goToStep(step) {
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.getElementById('step-' + step).classList.add('active');
+  currentStep = step;
+  const cfg = stepConfig[step];
+  if (cfg) {
+    document.getElementById('step-label').textContent = cfg.label;
+    document.getElementById('step-name').textContent = cfg.name;
+    document.getElementById('progress-bar').style.width = cfg.progress;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function submitForm() {
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('step-confirm').classList.add('active');
+  document.getElementById('step-label').textContent = 'CONFIRMED!';
+  document.getElementById('step-name').textContent = 'BOOKING SUBMITTED';
+  document.getElementById('progress-bar').style.width = '100%';
+  document.getElementById('progress-bar').style.background = '#0059bb';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectService(el, name) {
+  document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectDate(el) {
+  document.querySelectorAll('.date-slot').forEach(d => {
+    d.classList.remove('border-secondary', 'bg-secondary/5');
+    d.classList.add('border-surface-container-high');
+    d.querySelector('.text-secondary') && (d.querySelector('p:last-child').style.color = '');
+  });
+  el.classList.add('border-secondary', 'bg-secondary/5');
+  el.classList.remove('border-surface-container-high');
+}
+
+function selectTime(el) {
+  document.querySelectorAll('.time-slot').forEach(t => {
+    t.classList.remove('border-secondary', 'bg-secondary/5');
+    t.classList.add('border-surface-container-high');
+  });
+  el.classList.add('border-secondary', 'bg-secondary/5');
+  el.classList.remove('border-surface-container-high');
+}
+
+function openMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.getElementById('menu-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('menu-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
